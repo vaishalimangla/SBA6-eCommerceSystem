@@ -1,0 +1,10 @@
+import { ValidationError } from "./errorHandler.js";
+
+export function calculateDiscount(price: number, discountPercentage: number): number {
+  if (price < 0 || discountPercentage < 0) {
+    throw new ValidationError("Price and discount percentage must be non-negative.");
+  }
+
+  const discountAmount = price * (discountPercentage / 100);
+  return Number(discountAmount.toFixed(2));
+}
