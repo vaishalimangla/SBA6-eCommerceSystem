@@ -1,4 +1,4 @@
-import { ProductData } from "../models/Product.js";
+import type { ProductData } from "../models/Product.js";
 import { APIError, handleError } from "../utils/errorHandler.js";
 
 interface DummyJsonResponse {
@@ -8,14 +8,14 @@ interface DummyJsonResponse {
   limit: number;
 }
 
-const BASE_URL = "https://dummyjson.com";
+const BASE_URL = "https://dummyjson.com/products";
 
 export async function fetchProducts(limit: number = 5): Promise<ProductData[]> {
   try {
     const response = await fetch(`${BASE_URL}?limit=${limit}`);
 
     if (!response.ok) {
-      throw new APIError(`Failed to fetch products: ${response.statusText}`, response.status);
+      throw new APIError(`Failed to fetch products: ${response.statusText}`);
     }
 
     const data = (await response.json()) as DummyJsonResponse;
@@ -31,7 +31,7 @@ export async function fetchProductsByCategory(category: string): Promise<Product
     const response = await fetch(`${BASE_URL}/category/${encodeURIComponent(category)}`);
 
     if (!response.ok) {
-      throw new APIError(`Failed to fetch category "${category}": ${response.statusText}`, response.status);
+      throw new APIError(`Failed to fetch category "${category}": ${response.statusText}`);
     }
 
     const data = (await response.json()) as DummyJsonResponse;

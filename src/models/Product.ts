@@ -7,9 +7,9 @@ export interface ProductData {
   category: string;
   price: number;
   discountPercentage: number;
-  rating?: number;
-  stock?: number;
-  brand?: string;
+  rating?: number | undefined;
+  stock?: number | undefined;
+  brand?: string | undefined;
 }
 
 export class Product {
@@ -19,9 +19,9 @@ export class Product {
   category: string;
   price: number;
   discountPercentage: number;
-  rating?: number;
-  stock?: number;
-  brand?: string;
+  rating?: number | undefined;
+  stock?: number | undefined;
+  brand?: string | undefined;
 
   constructor(data: ProductData) {
     this.id = data.id;
